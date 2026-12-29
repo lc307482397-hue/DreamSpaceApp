@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  四极柔光场（规则 1）：玻璃背后先铺 3-4 团低饱和彩色柔光，
+  让玻璃有光可折。层叠径向渐变，末层为基底淡冷灰蓝。
+  minSdk 24 兼容：gradientRadius 用固定 dp，不依赖百分比。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 基底 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bg" />
+        </shape>
+    </item>
+    <!-- 极 1：天蓝（左上） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="340dp"
+                android:centerX="0.14"
+                android:centerY="0.12"
+                android:startColor="#3E389BF5"
+                android:endColor="#00389BF5" />
+        </shape>
+    </item>
+    <!-- 极 2：暖杏（右上） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="300dp"
+                android:centerX="0.90"
+                android:centerY="0.16"
+                android:startColor="#33FFA66C"
+                android:endColor="#00FFA66C" />
+        </shape>
+    </item>
+    <!-- 极 3：薄荷翡翠（左下） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="320dp"
+                android:centerX="0.20"
+                android:centerY="0.90"
+                android:startColor="#3024C896"
+                android:endColor="#0024C896" />
+        </shape>
+    </item>
+    <!-- 极 4：柔薰衣草（右下，低饱和） -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="280dp"
+                android:centerX="0.88"
+                android:centerY="0.84"
+                android:startColor="#1F8A7AF8"
+                android:endColor="#008A7AF8" />
+        </shape>
+    </item>
+</layer-list>

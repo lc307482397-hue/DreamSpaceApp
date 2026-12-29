@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  中性清透玻璃卡（规则 2/3，二八里的「八」）：
+  中心清透不发白，顶边/左边一道极细亮棱（inset stroke 只能单边，这里用 top+left 两层叠加），
+  底影透一抹冷蓝焦散而非死灰。外圆角 20dp，内层内容 padding 10dp → 内圆角 10dp（同心）。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 焦散底影：冷蓝，向外微扩 -->
+    <item android:left="1dp" android:top="2dp" android:right="3dp" android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#164C8F" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <!-- 玻璃主体 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="155"
+                android:startColor="#DDEBFF"
+                android:centerColor="#B9CFEA"
+                android:endColor="#E9F2FF" />
+            <stroke android:width="1.2dp" android:color="#D6E3F2" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <!-- 顶左亮棱：白色高透明单边 -->
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#BFFFFFFF"
+                android:centerColor="#1EFFFFFF"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="19dp" />
+        </shape>
+    </item>
+</layer-list>

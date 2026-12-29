@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">影梦</string>
+    <string name="splash_connecting">正在连接…</string>
+    <string name="splash_pow">正在通过安全验证…</string>
+    <string name="splash_check">正在检查登录状态…</string>
+    <string name="splash_fail">连接失败，请检查网络后重试</string>
+    <string name="login_title">登录</string>
+    <string name="login_sub">登录后开始浏览</string>
+    <string name="hint_username">用户名 / 邮件地址</string>
+    <string name="hint_password">密码（6-20 位）</string>
+    <string name="remember">记住登录</string>
+    <string name="btn_login">登 录</string>
+    <string name="web_login_banner">请在页面中完成登录（如遇滑块/验证码），成功后将自动进入首页</string>
+    <string name="menu_mirror">线路</string>
+    <string name="menu_refresh">刷新</string>
+</resources>

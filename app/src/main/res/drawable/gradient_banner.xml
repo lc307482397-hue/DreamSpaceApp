@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- 日间版：顶部全透明 → 底部渐变到白色页面背景（angle=270 为自上而下） -->
+    <gradient
+        android:angle="270"
+        android:startColor="#00FFFFFF"
+        android:centerColor="#33FFFFFF"
+        android:endColor="#FFFFFFFF" />
+</shape>

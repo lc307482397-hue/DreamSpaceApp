@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 玻璃 chip：清透 + 亮棱 + 淡影，同心圆角外 12 内 8（padding 约 4dp 时视觉一致） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="0.5dp" android:top="1dp" android:right="1dp" android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#164C8F" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#F2F7FE"
+                android:endColor="#DCE8F7" />
+            <stroke android:width="0.8dp" android:color="#F6FAFF" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</layer-list>

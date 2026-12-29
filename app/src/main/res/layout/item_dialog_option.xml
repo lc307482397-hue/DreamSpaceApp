@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="13dp"
+    android:paddingBottom="13dp">
+
+    <View
+        android:id="@+id/optDot"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:background="@drawable/radio_off" />
+
+    <TextView
+        android:id="@+id/optText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:textColor="@color/text_main"
+        android:textSize="14.5sp" />
+</LinearLayout>

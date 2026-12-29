@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  首页横幅卡片（焦点图）：整张是一张圆角卡片，圆角由父容器 bannerBox 裁剪。
+  左侧完整竖版海报，右侧标题 + 简介；背景是同一张海报的模糊版，只提供氛围。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#15181D">
+
+    <!-- 背景：同一张海报，取顶部 62% 再重模糊（BlurTransform），只提供氛围，不负责「看清内容」 -->
+    <ImageView
+        android:id="@+id/bannerBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="横幅背景"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000" />
+
+    <!-- 前景：完整竖版海报，108x162dp = 2:3，与源图同比，不裁切 -->
+    <ImageView
+        android:id="@+id/bannerImg"
+        android:layout_width="108dp"
+        android:layout_height="162dp"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="16dp"
+        android:background="@drawable/bg_poster_round"
+        android:clipToOutline="true"
+        android:contentDescription="海报"
+        android:elevation="3dp"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="138dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/bannerSlideTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/bannerIntro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2.5dp"
+            android:maxLines="3"
+            android:textColor="#C9D2DE"
+            android:textSize="12sp" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 玻璃输入框：内凹清透 + 顶亮棱 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="1dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#1A4C8F" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#E4EDFA"
+                android:endColor="#F4F8FE" />
+            <stroke android:width="0.8dp" android:color="#CBDAEF" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+</layer-list>

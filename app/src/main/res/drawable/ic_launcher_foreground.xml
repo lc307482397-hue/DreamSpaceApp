@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 胶片盘：外环 + 6 个片孔 + 中心播放键（内容限制在 66dp 安全区内） -->
+    <path
+        android:pathData="M26.79,54 A27.21,27.21 0 1,1 81.21,54 A27.21,27.21 0 1,1 26.79,54"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6.64" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65.86,54 a4.75,4.75 0 1,1 9.49,0 a4.75,4.75 0 1,1 -9.49,0
+            M57.56,68.39 a4.75,4.75 0 1,1 9.49,0 a4.75,4.75 0 1,1 -9.49,0
+            M40.94,68.39 a4.75,4.75 0 1,1 9.49,0 a4.75,4.75 0 1,1 -9.49,0
+            M32.64,54 a4.75,4.75 0 1,1 9.49,0 a4.75,4.75 0 1,1 -9.49,0
+            M40.94,39.61 a4.75,4.75 0 1,1 9.49,0 a4.75,4.75 0 1,1 -9.49,0
+            M57.56,39.61 a4.75,4.75 0 1,1 9.49,0 a4.75,4.75 0 1,1 -9.49,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50.20,46.41 L62.23,54 L50.20,61.59 Z" />
+</vector>

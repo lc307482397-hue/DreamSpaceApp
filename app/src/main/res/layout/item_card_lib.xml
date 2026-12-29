@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="6dp">
+
+    <FrameLayout
+        android:id="@+id/lcPosterBox"
+        android:layout_width="match_parent"
+        android:layout_height="156dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/lcPoster"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/ph_poster"
+            android:contentDescription="海报"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.CardPoster" />
+
+        <!-- 底部压暗渐变 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_card_scrim" />
+
+        <!-- 评分 / 热度 / 状态（与网页 .s1 一致） -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="5dp">
+
+            <TextView
+                android:id="@+id/lcScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/scoreOrange"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/lcFire"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_marginStart="3dp"
+                android:contentDescription="热度"
+                android:src="@drawable/ic_fire" />
+
+            <TextView
+                android:id="@+id/lcHot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:maxLines="1"
+                android:textColor="#E6FFFFFF"
+                android:textSize="10sp" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/lcStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:maxWidth="56dp"
+                android:shadowColor="#99000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:textColor="#E6E6E6"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- 顶部右侧资源角标 -->
+        <LinearLayout
+            android:id="@+id/lcBadges"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="5dp"
+            android:gravity="end"
+            android:orientation="vertical" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/lcTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_main"
+        android:textSize="13.5sp" />
+
+    <TextView
+        android:id="@+id/lcMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_dim"
+        android:textSize="11sp" />
+</LinearLayout>

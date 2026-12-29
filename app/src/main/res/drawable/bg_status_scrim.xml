@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <!-- 沉浸式状态栏顶部压暗，保证白色图标在浅色页面上也清晰 -->
+    <gradient
+        android:angle="270"
+        android:startColor="#A6000000"
+        android:centerColor="#33000000"
+        android:endColor="#00000000" />
+</shape>

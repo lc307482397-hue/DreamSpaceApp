@@ -1,0 +1,91 @@
+plugins {
+    id 'com.android.application'
+}
+
+def signingFile = rootProject.file('signing.jks')
+def signingStorePassword = providers.gradleProperty('signingStorePassword').orNull ?: System.getenv('SIGNING_STORE_PASSWORD')
+def signingKeyAlias = providers.gradleProperty('signingKeyAlias').orNull ?: System.getenv('SIGNING_KEY_ALIAS')
+def signingKeyPassword = providers.gradleProperty('signingKeyPassword').orNull ?: System.getenv('SIGNING_KEY_PASSWORD')
+def hasSigning = signingFile.isFile() &&
+    signingStorePassword && signingKeyAlias && signingKeyPassword
+
+android {
+    namespace 'com.dreamspace.app'
+    compileSdk 36
+    buildToolsVersion '37.0.0'
+
+    defaultConfig {
+        applicationId 'com.dreamspace.app'
+        minSdk 24
+        targetSdk 33
+        versionCode 65
+        versionName '5.24.5'
+    }
+
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile signingFile
+                storePassword signingStorePassword
+                keyAlias signingKeyAlias
+                keyPassword signingKeyPassword
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (hasSigning) signingConfig signingConfigs.release
+        }
+        release {
+            minifyEnabled false
+            if (hasSigning) signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+        }
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.19.0'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    implementation 'androidx.media3:media3-ui:1.4.1'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.fork = false
+    options.incremental = false
+}

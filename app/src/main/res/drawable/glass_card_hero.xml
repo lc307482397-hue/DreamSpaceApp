@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  核心主角卡（二八里的「一/二」）：玻璃内部透一抹薄荷翡翠彩光，
+  只给最重要的内容用（首页焦点图/最近更新），不做满屏炫技。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="1dp" android:top="2dp" android:right="3dp" android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#1F9D6B" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="360dp"
+                android:centerX="0.22"
+                android:centerY="0.18"
+                android:startColor="#2A34D9A0"
+                android:centerColor="#18C9E8FF"
+                android:endColor="#D6E9F7" />
+            <stroke android:width="1.2dp" android:color="#E2F2EA" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#CFFFFFFF"
+                android:centerColor="#1AFFFFFF"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="21dp" />
+        </shape>
+    </item>
+</layer-list>

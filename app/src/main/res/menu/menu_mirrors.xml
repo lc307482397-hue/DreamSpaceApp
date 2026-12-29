@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/mirror_0" android:title="盗梦空间.com" android:checkable="true" />
+    <item android:id="@+id/mirror_1" android:title="肖申克的救赎.com" android:checkable="true" />
+    <item android:id="@+id/mirror_2" android:title="阿甘正传.com" android:checkable="true" />
+    <item android:id="@+id/mirror_3" android:title="星际穿越.com" android:checkable="true" />
+</menu>

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 我的：玻璃卡片 + 线性 SVG 图标，零 Emoji（去 AI 味规则 10 / 红线 10） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- 顶部用户区：柔光场，头像落在玻璃卡片上 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="22dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
+
+        <FrameLayout
+            android:layout_width="66dp"
+            android:layout_height="66dp"
+            android:background="@drawable/glass_card">
+
+            <ImageView
+                android:id="@+id/mineAvatar"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_avatar" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/mineNick"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="加载中…"
+                android:textColor="@color/text_main"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="影梦 · 沉浸观影"
+                android:textColor="@color/text_dim"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="96dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:id="@+id/rowFavorite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_favorite" android:contentDescription="我的收藏" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="我的收藏" android:textColor="@color/text_main" android:textSize="15sp" />
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron_down" android:rotation="-90" android:tint="@color/text_dim" android:contentDescription="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_history" android:contentDescription="观看历史" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="观看历史" android:textColor="@color/text_main" android:textSize="15sp" />
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron_down" android:rotation="-90" android:tint="@color/text_dim" android:contentDescription="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowWeb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_web" android:contentDescription="网页模式" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="网页模式" android:textColor="@color/text_main" android:textSize="15sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="完整功能" android:textColor="@color/accent" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowMirror"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_route" android:contentDescription="线路切换" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="线路切换" android:textColor="@color/text_main" android:textSize="15sp" />
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron_down" android:rotation="-90" android:tint="@color/text_dim" android:contentDescription="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowRelogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_login" android:contentDescription="重新登录" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="重新登录 / 切换账号" android:textColor="@color/text_main" android:textSize="15sp" />
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron_down" android:rotation="-90" android:tint="@color/text_dim" android:contentDescription="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowDiag"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_health" android:contentDescription="验证诊断" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="验证诊断" android:textColor="@color/text_main" android:textSize="15sp" />
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron_down" android:rotation="-90" android:tint="@color/text_dim" android:contentDescription="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_update" android:contentDescription="检查更新" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="检查更新" android:textColor="@color/text_main" android:textSize="15sp" />
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron_down" android:rotation="-90" android:tint="@color/text_dim" android:contentDescription="" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_logout" android:contentDescription="退出登录" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="退出登录" android:textColor="@color/error" android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowAbout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/glass_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_info" android:contentDescription="关于" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_weight="1" android:text="关于影梦" android:textColor="@color/text_main" android:textSize="15sp" />
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron_down" android:rotation="-90" android:tint="@color/text_dim" android:contentDescription="" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

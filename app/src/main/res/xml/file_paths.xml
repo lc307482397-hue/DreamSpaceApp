@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 更新包下载目录（外部私有） -->
+    <external-files-path name="update_ext" path="update/" />
+    <!-- 无外置存储时的兜底 -->
+    <files-path name="update_int" path="update/" />
+    <!-- 本地选择的安装包缓存 -->
+    <cache-path name="cache" path="." />
+</paths>

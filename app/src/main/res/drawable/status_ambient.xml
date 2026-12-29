@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 状态栏区柔光：横向淡蓝→淡杏，与 ambient_bg 顶部两极大体连续，避免纯色割裂 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:startColor="#DCE9F8"
+        android:centerColor="#E6EDF6"
+        android:endColor="#F3E8DE" />
+</shape>

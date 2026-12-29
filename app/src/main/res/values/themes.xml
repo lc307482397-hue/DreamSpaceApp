@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      日间主题：沉浸式（透明系统栏）+ 柔光场 windowBackground。
+      字体统一 sans（Android 系统 Noto Sans，不写任何闭源字体回退）。
+    -->
+    <style name="Theme.DreamSpace" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/ambient_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="fontFamily">sans</item>
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/bg</item>
+        <item name="colorSecondary">@color/accent_dim</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- 播放页锁定纯黑，浅色图标 -->
+    <style name="Theme.DreamSpace.Black" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+
+    <!-- 数字等宽（tabular-nums）：评分、进度、时长统一用它，避免跳动 -->
+    <style name="TnumText">
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+</resources>
