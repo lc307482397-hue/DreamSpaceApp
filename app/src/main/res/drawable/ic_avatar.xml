@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 开源版占位头像（矢量），可替换为自己的图片资源 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="96dp" android:height="96dp"
     android:viewportWidth="96" android:viewportHeight="96">
-    <path android:fillColor="#DCEAFF"
-        android:pathData="M48,4a44,44 0,1 0,0.01 0z"/>
-    <path android:fillColor="#2E6BE6"
-        android:pathData="M48,26a13,13 0,1 0,0.01 0zM24,78c3,-13 13,-19 24,-19s21,6 24,19z"/>
+    <path android:fillColor="#DCEAFF" android:pathData="M48,4a44,44 0,1 0,0.01 0z"/>
+    <path android:fillColor="#2E6BE6" android:pathData="M48,26a13,13 0,1 0,0.01 0zM24,78c3,-13 13,-19 24,-19s21,6 24,19z"/>
 </vector>

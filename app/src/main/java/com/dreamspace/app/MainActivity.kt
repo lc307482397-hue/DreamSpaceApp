@@ -52,6 +52,8 @@ class MainActivity : BaseActivity() {
     private lateinit var navPill: View
     private var pillIdx = 0
     private var prevPillIdx = -1
+    private var liquidAnimator: ValueAnimator? = null
+    private var breathingAnimator: ValueAnimator? = null
     private lateinit var tabs: List<Triple<LinearLayout, ImageView, TextView>>
     private lateinit var container: android.widget.FrameLayout
 
@@ -217,6 +219,23 @@ class MainActivity : BaseActivity() {
             root.stateListAnimator = android.animation.AnimatorInflater.loadStateListAnimator(this, R.animator.press_scale)
         }
         selectTab(0)
+        // 入场 + 多元素编排：底栏上滑淡入，四入口 60ms 错峰（活泼性格）
+        if (!(Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled())) {
+            val wrap = findViewById<View>(R.id.bottomNavWrap)
+            wrap.alpha = 0f
+            wrap.translationY = 40f * resources.displayMetrics.density
+            wrap.animate().alpha(1f).translationY(0f).setDuration(380L)
+                .setInterpolator(android.view.animation.PathInterpolator(0.3f, 1.2f, 0.4f, 1f))
+                .start()
+            tabs.forEachIndexed { i, (rootView, _, _) ->
+                rootView.alpha = 0f
+                rootView.translationY = 16f * resources.displayMetrics.density
+                rootView.animate().alpha(1f).translationY(0f)
+                    .setStartDelay(80L + i * 60L).setDuration(280L)
+                    .setInterpolator(android.view.animation.PathInterpolator(0.3f, 1.3f, 0.4f, 1f))
+                    .start()
+            }
+        }
         // <1s 棱镜开屏：内容缩放入场，不再干等（规则 10）
         splashBox.startAnimation(android.view.animation.AnimationUtils.loadAnimation(this, R.anim.prism_enter))
         container = findViewById(R.id.container)
@@ -479,7 +498,6 @@ class MainActivity : BaseActivity() {
     private val tabFrags = HashMap<Int, Fragment>()
 
     fun switchTo(idx: Int, libDir: String? = null, libQuery: String? = null) {
-        selectTab(idx)
         currentTab = idx
 
         val fm = supportFragmentManager
@@ -522,6 +540,8 @@ class MainActivity : BaseActivity() {
         }
         // 同步提交：新页面与状态栏底色在同一帧上屏，切换时不会先白一下/黑一下
         tx.commitNowAllowingStateLoss()
+        // 页面先上屏，再启动导航/内容动画，避免回首页时同步上屏挤掉动画帧
+        selectTab(idx)
         updateChrome()
     }
 
@@ -549,9 +569,10 @@ class MainActivity : BaseActivity() {
     }
 
     /**
-     * 底部导航：浮·玻璃浮岛（floating-bottom-nav Basic Tab Bar，三技能联动）。
-     * 玻璃胶囊高亮追踪选中项，选中轻微放大、图标小弹跳、标签加粗同时反馈；
-     * 动效性格 Smooth：胶囊 300ms ease-out 滑动，图标 bounce-subtle 300ms（motion-design 参数表）。
+     * 底部导航：一号技能组合（新设计 + 10 墨滴相连 + 浮·基础胶囊 + 活泼性格）。
+     * 墨滴拉伸成液桥再收拢（两段 350ms ease-out-back 过冲），图标弹跳带旋转摆动；
+     * 入场：底栏上滑 + 四入口 60ms 错峰；状态反馈：按压缩放 + 选中放大；
+     * 环境氛围：墨滴 2.4s 轻微呼吸。减少动态效果时全部直接落位。
      */
     private fun selectTab(idx: Int) {
         pillIdx = idx
@@ -564,7 +585,7 @@ class MainActivity : BaseActivity() {
             label.setTextColor(c)
             label.setTypeface(label.typeface, if (selected) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
 
-            // 玻璃浮岛：四项等宽不跳动，选中反馈交给胶囊高亮 + 图标标签
+            // 墨滴相连：四项等宽不跳动，选中反馈交给液桥 + 图标标签
             val lp = root.layoutParams as? LinearLayout.LayoutParams
             if (lp != null && lp.weight != 1f) {
                 lp.weight = 1f
@@ -588,13 +609,17 @@ class MainActivity : BaseActivity() {
                 .alpha(if (selected) 1f else 0.70f)
                 .setDuration(motionMs)
                 .start()
-            // bounce-subtle：新选中图标上移 2px 回弹，300ms（floating-bottom-nav 规格）
+            // 活泼性格：新选中图标弹跳 + 旋转摆动，ease-out-back 过冲
             if (selected && idx != prevPillIdx && motionMs > 0L) {
                 android.animation.ObjectAnimator.ofFloat(
-                    icon, "translationY", 0f, -2f * resources.displayMetrics.density, 0f
+                    icon, "translationY", 0f, -4f * resources.displayMetrics.density, 0f
                 ).apply {
-                    duration = 300L
-                    interpolator = android.view.animation.DecelerateInterpolator()
+                    duration = 320L
+                    interpolator = android.view.animation.PathInterpolator(0.3f, 1.3f, 0.4f, 1f)
+                    start()
+                }
+                android.animation.ObjectAnimator.ofFloat(icon, "rotation", 0f, -5f, 4f, 0f).apply {
+                    duration = 340L
                     start()
                 }
             }
@@ -608,23 +633,72 @@ class MainActivity : BaseActivity() {
         prevPillIdx = idx
     }
 
-    /** 把胶囊高亮移到第 idx 个 Tab 中心；宽度未就绪时等布局变化监听补位。 */
+    /** 墨滴相连：纯 transform 拉伸（scaleX），不改 layout 宽度，避免每帧布局重算卡顿。 */
     private fun movePill(idx: Int, animate: Boolean) {
         if (!::navPill.isInitialized || !::bottomNav.isInitialized) return
         val navWidth = bottomNav.width
         if (navWidth == 0 || !::tabs.isInitialized || tabs.isEmpty()) return
+        val density = resources.displayMetrics.density
+        val baseWidth = 68f * density
         val tabWidth = navWidth.toFloat() / tabs.size
-        val targetX = tabWidth * idx + tabWidth / 2f - navPill.width / 2f
-        val motionMs = if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) 0L else 300L
+        val targetCenter = tabWidth * idx + tabWidth / 2f
+        val targetX = targetCenter - baseWidth / 2f
+        val reduced = Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()
+        liquidAnimator?.cancel()
+        breathingAnimator?.cancel()
         navPill.animate().cancel()
-        if (animate && motionMs > 0L && navPill.translationX != 0f) {
-            navPill.animate()
-                .translationX(targetX)
-                .setDuration(motionMs)
-                .setInterpolator(android.view.animation.PathInterpolator(0.22f, 1f, 0.36f, 1f))
-                .start()
-        } else {
+        navPill.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        if (!animate || reduced || navPill.translationX == 0f) {
             navPill.translationX = targetX
+            navPill.scaleX = 1f
+            navPill.scaleY = 1f
+        } else {
+            val fromCenter = navPill.translationX + baseWidth / 2f
+            val fromScale = navPill.scaleX.coerceAtLeast(1f)
+            val bridgeLeft = minOf(fromCenter - baseWidth * fromScale / 2f, targetX)
+            val bridgeRight = maxOf(fromCenter + baseWidth * fromScale / 2f, targetX + baseWidth)
+            val bridgeCenter = (bridgeLeft + bridgeRight) / 2f
+            val bridgeScale = (bridgeRight - bridgeLeft) / baseWidth
+            navPill.postOnAnimation {
+                liquidAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+                    duration = 420L
+                    startDelay = if (idx == 0) 150L else 60L
+                    interpolator = android.view.animation.PathInterpolator(0.3f, 1.3f, 0.4f, 1f)
+                    addUpdateListener { va ->
+                        val t = va.animatedValue as Float
+                        if (t < 0.45f) {
+                            val k = t / 0.45f
+                            val center = fromCenter + (bridgeCenter - fromCenter) * k
+                            navPill.translationX = center - baseWidth / 2f
+                            navPill.scaleX = fromScale + (bridgeScale - fromScale) * k
+                            navPill.scaleY = 1f - 0.10f * k
+                        } else {
+                            val k = (t - 0.45f) / 0.55f
+                            val center = bridgeCenter + (targetCenter - bridgeCenter) * k
+                            navPill.translationX = center - baseWidth / 2f
+                            navPill.scaleX = bridgeScale + (1f - bridgeScale) * k
+                            navPill.scaleY = 0.90f + 0.10f * k
+                        }
+                    }
+                    start()
+                }
+            }
+        }
+        if (!reduced) {
+            breathingAnimator = ValueAnimator.ofFloat(1f, 1.02f, 1f).apply {
+                duration = 2400L
+                repeatCount = ValueAnimator.INFINITE
+                interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+                var lastBreath = 0L
+                addUpdateListener { va ->
+                    val now = android.os.SystemClock.uptimeMillis()
+                    if (liquidAnimator?.isRunning != true && now - lastBreath >= 66L) {
+                        lastBreath = now
+                        navPill.scaleX = va.animatedValue as Float
+                    }
+                }
+                start()
+            }
         }
     }
 

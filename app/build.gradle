@@ -18,8 +18,8 @@ android {
         applicationId 'com.dreamspace.app'
         minSdk 24
         targetSdk 33
-        versionCode 65
-        versionName '5.24.5'
+        versionCode 69
+        versionName '5.24.9'
     }
 
     signingConfigs {

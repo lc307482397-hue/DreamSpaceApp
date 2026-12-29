@@ -1,16 +1,18 @@
 # 影梦 DreamSpace
 
-一款 Android 影音聚合 App（原生 Kotlin），液态玻璃风界面，悬浮玻璃浮岛底部导航。
+一款 Android 影音聚合 App（原生 Kotlin），液态玻璃风界面，悬浮胶囊底部导航，
+选中底色像墨滴一样拉伸相连。
 
 - 包名：`com.dreamspace.app`
-- 当前版本：5.24.5（versionCode 65）
+- 当前版本：5.24.9（versionCode 69）
 - minSdk 24 / targetSdk 33 / compileSdk 36
 - 技术栈：Kotlin、AndroidX、Material、Media3、Glide、OkHttp、Coroutines
 
 ## 功能
 
-- 首页 / 影库 / 搜索 / 我的 四个入口，悬浮玻璃底栏
-- 底部导航动效：玻璃胶囊高亮滑动、选中图标小弹跳（见 `BOTTOM_NAV_CHANGELOG.md`）
+- 首页 / 影库 / 搜索 / 我的 四个入口，悬浮玻璃胶囊底栏
+- 底部导航动效：10 墨滴相连（液桥拉伸收拢）+ 活泼性格弹跳 + 入场错峰 + 墨滴呼吸
+  （见 `BOTTOM_NAV_CHANGELOG.md`）
 
 ## 构建
 

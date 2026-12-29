@@ -203,8 +203,8 @@
             android:clipToPadding="true"
             android:elevation="14dp">
 
-            <!-- 浮·玻璃浮岛：选中胶囊高亮层，translationX 跟随选中 Tab -->
-            <com.dreamspace.app.GlassPillView
+            <!-- 一号技能：10 墨滴相连 + 浮·基础胶囊，液桥拉伸跟随选中 Tab -->
+            <com.dreamspace.app.LiquidPillView
                 android:id="@+id/navPill"
                 android:layout_width="68dp"
                 android:layout_height="match_parent"
